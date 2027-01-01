@@ -253,7 +253,10 @@ class RepositoryHygieneTests(unittest.TestCase):
         py_files = sorted(
             p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.py") if p.is_file()
         )
-        self.assertEqual(py_files, ["style_mixer.py", "tests/test_recipes.py"])
+        self.assertEqual(
+            py_files,
+            ["style_mixer.py", "tests/test_recipes.py", "tools/pixel_postprocess.py"],
+        )
         for fp in ROOT.rglob("*"):
             if not fp.is_file():
                 continue
@@ -264,6 +267,33 @@ class RepositoryHygieneTests(unittest.TestCase):
             self.assertNotIn(b"\r", raw, f"CR found in {fp.relative_to(ROOT)}")
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {fp.relative_to(ROOT)}")
             raw.decode("utf-8")
+
+
+class AddOnAndToolTests(unittest.TestCase):
+    def test_pixel_postprocess_tool_syntax_and_readme_ref(self):
+        path = ROOT / "tools" / "pixel_postprocess.py"
+        self.assertTrue(path.is_file())
+        source = path.read_text(encoding="utf-8")
+        compile(source, str(path), "exec")
+        r_en = (ROOT / "README.md").read_text(encoding="utf-8")
+        r_zh = (ROOT / "README.zh.md").read_text(encoding="utf-8")
+        self.assertTrue("tools/pixel_postprocess.py" in r_en or "tools/pixel_postprocess.py" in r_zh)
+
+    def test_qwen_addendum_header_in_eight_prompt_libraries(self):
+        skills = [
+            "rubber-hose-animation-illustration",
+            "surrealist-illustration",
+            "postmodern-illustration",
+            "van-gogh-impressionist-illustration",
+            "genshin-illustration",
+            "soviet-constructivist-illustration",
+            "chibi-cute-character-illustration",
+            "ukiyo-e-japanese-painting-illustration",
+        ]
+        marker = "千问 qwen-image-3.0 实测优化增补版"
+        for name in skills:
+            text = (ROOT / "skills" / name / "references" / "prompt-library.md").read_text(encoding="utf-8")
+            self.assertIn(marker, text, name)
 
 
 if __name__ == "__main__":

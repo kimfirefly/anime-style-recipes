@@ -127,3 +127,28 @@ background: flat solid #F2EDE3, no gradient, no vignette
 
 `half the canvas` / `a quarter of the frame` 这类占比词会被朝更极端读。
 一律下调一档，并补 `restrained, subdued, earthy`。
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · 角色立绘去符文负向拆分（实测：原基线 3.5 B 级 → 增补后 4.0 B 级）
+
+正向提示词（千问增补）：
+
+```text
+anime game character splash illustration, cel-shaded, strict two-tone flat color fills with razor-sharp hard shadow boundaries on skin hair and clothing, small hard white highlight dots only on irises, a young female anime character with dark hair and a dark indigo-and-white outfit with red-and-gold trim standing in a knee-up pose occupying about 45 percent of the canvas area, cool violet shadow blocks on hair and sleeves against warm skin and hair base color, background: dense vermilion and muted gold traditional geometric cloud-pattern paper backdrop filling the frame edge to edge, flat graphic pattern
+```
+
+负向提示词（千问增补）：
+
+```text
+smooth airbrush gradient on hair or skin, glossy hair sheen bands, shiny plastic skin, neon glow, 3d render, photorealistic, text, letters, kanji, calligraphy, talisman writing, seal stamp, watermark, close-up headshot, cropped shoulders only
+```
+
+- 改善点：去掉会带字符符文的道具描述，把负向独立拆出（含 talisman writing、seal stamp 等），明确膝上半身影距与虹膜小硬点高光，实测立绘字符杂物减少、色块更干净。
+- 已知小瑕疵：背景几何云纹纸底较密，人物轮廓对比依赖服装深靛色压住；属 n=1 单样本实测结果。
+- 画幅提示：本次 size=1024*1024 正方形出图；立绘如需竖版 2:3 或 3:4，请直接改 API 的 size 参数并同步人物占画面比例句。

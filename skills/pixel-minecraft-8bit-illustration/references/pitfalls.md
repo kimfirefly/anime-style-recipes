@@ -44,3 +44,18 @@
 - OpenGameArt（CC0 / CC-BY / OGA-BY）与 Wikimedia Commons 素材可商用，逐张看标注。
 - Bing 采来的社区作品版权归原作者，仅内部参考。
 - 可商用的 Minecraft 风格路径：自己画方块几何，体素造型思路本身不受版权保护。
+
+---
+
+## 千问 qwen-image-3.0 实测与本地像素收尾（2027-01-01 增补）
+
+- 模型先验现象：千问 qwen-image-3.0 在生成 pixel illustration 时，容易倾向给像素边缘做抗锯齿柔化，并且实际用色数超过提示词限定的色数。`prompt-library.md` 里的原模板保留不改——纯提示词层面调整对像素锐度和色数的提升有限。
+- 工程收尾方案：本仓在根目录附带 `tools/pixel_postprocess.py`（不在 `skills/` 下，不影响 `INDEX.csv` 统计），依赖 Pillow（先运行 `pip install Pillow` 安装）。
+- 命令示例：
+
+```bash
+python tools/pixel_postprocess.py input.png -o pixel_out.png --grid 64 --colors 16 --scale 16
+```
+
+- 三步原理：`resize((grid,grid), NEAREST)`（最近邻缩到目标逻辑网格）→ `quantize(colors, dither=NONE)`（限定色数量化且不抖动）→ `resize(grid*scale, NEAREST)`（按整数倍最近邻放大回原像素感）。实测可得到精确色数、严格方格与零抗锯齿边。
+- 占位符替换提醒：`references/prompt-library.md` 代码块末尾里的 `<排除句>` 是占位符，**不是直接发给模型的正文**。发送给 API 前请把每个 `<排除句>` 替换为该文件文首 `## 通用排除句（每次必写）` 小节里的实际排除词文本（连同通用排除句该保留的部分一起替换干净），不要把字面 `<排除句>` 或中文括号说明发进生图接口。

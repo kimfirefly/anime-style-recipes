@@ -306,3 +306,34 @@ Negative prompt: realistic anatomy, visible elbows and knees, jointed limbs, det
 3d render, soft shading, gradient, airbrush, glossy highlight, sepia tone, aged photo tone,
 photorealistic, lens flare, modern clothing folds, complex background, text, letters, watermark, logo
 ```
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · 橡皮管跳跃与饼眼修正（实测：原基线 3.0 C 级 → 增补后 4.0 B 级）
+
+正向提示词（千问增补）：
+
+```text
+1930s rubber hose animation character in modern anime cel-shading style, head attached directly to egg-shaped torso with no neck,
+jointless noodle limbs with no elbows and no knees, bending like soft rubber tubing,
+solid black pie-cut eyes, completely solid black oval eyes each with a single sharp white wedge slice cut out, a solid round black nose,
+pure unshaded flat white four-finger gloves with no grey or blue shadow tint, round oval black shoes,
+flat color blocks with hard-edged two-step shading, bold uniform line art, strictly 5 flat colors total: cream background, tan body, black ink, white gloves, one soft brown shadow tone,
+leaping straight up with body stretched vertically along the vertical axis, arms stretched upward like long rubber tubes, legs extended straight down,
+background: flat solid #F5F0E0 cream, no gradient, no vignette, simplified shapes
+```
+
+负向提示词（千问增补）：
+
+```text
+white sclera, white eyeballs, normal cartoon pupils, realistic anatomy, visible elbows and knees, neck, collar, mitten hands, shoes with laces, grey gloves, blue shadow on gloves, sepia tone, aged photo, soft shading, gradient, 3d render, photorealistic
+```
+
+- 改善点：把饼眼写成实心黑椭圆加一道锐利白色楔形切口，并去掉动作冲突、统一手套为纯白无阴影、收紧为 5 色限定，实测饼眼成型且色数收敛。
+- 已知小瑕疵：属 n=1 单样本结果，肢体拉伸节奏与手指数仍需逐张看图确认；负向块请放进 API 负向参数，勿拼进正向。
+- 画幅提示：实测在 1024×1024 正方形下完成；若要改成 3:4 / 4:3 等其他比例，请直接改 API 的 size 参数并同步构图句，不要只改提示词文字。

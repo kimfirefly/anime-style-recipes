@@ -225,3 +225,28 @@ no uniform thin outline, no pure black shadow
 | `no modern` | 几乎无效，要写具体：`no 3d render, no vector art` |
 | `oil painting`（单独） | 会给厚涂但不给你断色或承重轴 |
 | 同时出现 `impressionist` 与 `van Gogh` | 两不像的通用厚涂插画 |
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · 向日葵厚涂措辞修正（实测：原基线 3.5 B 级 → 增补后 4.5 A 级）
+
+正向提示词（千问增补）：
+
+```text
+Van Gogh post-impressionist still life oil painting of sunflowers in a rough earthenware jug on a wooden table. Thick directional impasto brushstrokes with visible raised paint ridges all over the canvas: a warm saturated ochre-yellow painted wall behind the jug and bright chrome-yellow sunflower petals together cover about 45 percent of the canvas. Wall and tabletop brushstrokes run along a consistent diagonal direction, sunflower petals radiate with short thick parallel strokes, blue-violet accents in the cast shadow and table shadow. Matte oil paint texture with distinct separate brush strokes, unblended directional marks on wall and jug
+```
+
+负向提示词（千问增补）：
+
+```text
+floating square paint swatches, square yellow confetti, geometric square tiles on wall, color chart squares, glossy specular highlight on ceramic jug, smooth airbrushed ceramic shading, blurred petals, photorealistic, 3d render, picture frame, text
+```
+
+- 改善点：把容易被理解成色票的 yellow blocks 改为 painted areas 表述并规定墙面与花瓣合计约占 45%，墙面与桌面统一斜向厚涂笔触，实测漂浮黄色色票消失、笔触方向更连贯。
+- 已知小瑕疵：仍可能有个别高光过亮的陶罐边缘，负向里保留了 glossy specular highlight 排除；n=1 单样本对照口径。
+- 画幅提示：实测在 1024×1024 正方形下出图；若需改 3:4 / 4:3 等画幅，请改 API 的 size 参数，不建议只在提示词里写比例数字。

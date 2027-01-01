@@ -153,3 +153,28 @@ Negative: modern electronics, contemporary typography, glossy 3d, neon, gore, ph
 | 复刻某张具体名作 | 只写类型与手法（`Russian avant-garde poster language, 1920s`），不写作品名 |
 | 真实历史人物形象 | 概括化的人物类型（`a determined female welder`），不给真人相貌 |
 | 敌方／敌人形象 | 中性对手（`a rival machine`, `a threatening storm`），不做仇恨符号 |
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · 空白红幅标题区构成主义（实测：原基线 3.0 C 级 → 增补后 4.5 A 级）
+
+正向提示词（千问增补）：
+
+```text
+Soviet Russian Constructivist graphic poster in the style of El Lissitzky and Alexander Rodchenko, silkscreen print on warm cream paper, 1920s. Strong 35-degree diagonal load-bearing axis from bottom-left to top-right built from overlapping flat geometric rectangles, bars and circles in strict four-color spot palette only: vermilion red, carbon black, warm cream paper, mustard yellow. A stylized heroic factory worker figure and a simplified geometric rocket built only from flat triangles and trapezoids arranged along the diagonal beam, flat unmodulated color shapes with no volumetric shading. In the upper-left quarter, one large empty solid vermilion-red rectangular block of pure flat geometry left completely blank for later typography
+```
+
+负向提示词（千问增补）：
+
+```text
+star, five-pointed star, stars, emblem, flag, lettering, text, letters, Cyrillic text, Russian words, Latin letters, typography, headline, words, glyphs, alphabet, gradient sky, purple gradient, flame glow, 3d rendering, bevel, drop shadow, gradient shading
+```
+
+- 改善点：把 headline 文字诉求改成「左上四分之一一块纯朱红空白矩形块供后期排版」，同时负向排除五角星、徽记与文字字母，实测伪西里尔字与五角星全部消失。
+- 已知小瑕疵：标题区目前是纯几何色块，正式海报文字仍需后期排版加上；为 n=1 单样本实测记录。
+- 画幅提示：实测 size=1024*1024；海报若要竖版，请优先改 API 的 size 参数，并相应调整 35 度对角轴与左上红块位置描述。
