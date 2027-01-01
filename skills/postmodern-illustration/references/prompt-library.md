@@ -99,15 +99,17 @@ ink misregistration, paper grain, visible halftone dots
 正向提示词（千问增补）：
 
 ```text
-postmodern mixed-media paper collage, appropriation across eras: a scissor-cut piece of a classical marble bust photograph pasted crookedly over a torn vintage comic-book panel and a fragment of a black-and-white halftone newspaper advertisement for a retro appliance, overlapping printed scraps with visibly different print textures, jagged torn white paper edges, masking tape strips and smudged glue marks, crude black ink marker scribbles and a bright red flat acrylic shape drawn directly across the collage, off-register screenprint overlay on one corner, deliberately clashing ink colors and mixed scales on a plain flat off-white backing sheet
+postmodern mixed-media paper collage, appropriation across eras: a scissor-cut piece of a classical marble bust photograph pasted crookedly over a torn vintage comic-book panel and a fragment of a black-and-white halftone newspaper advertisement for a retro appliance, overlapping printed scraps with visibly different print textures, jagged torn white paper edges, masking tape strips and smudged glue marks, crude black ink marker scribbles and a bright red flat acrylic shape drawn directly across the collage, off-register screenprint overlay on one corner, deliberately clashing ink colors and mixed scales on a plain flat off-white backing sheet All comic panels are completely wordless with empty blank white speech bubbles containing zero letters or marks, newspaper headlines and captions are blank solid grey bars with no glyphs or letters, a purely graphic text-free collage.
 ```
 
 负向提示词（千问增补）：
 
 ```text
-harmonious single oil painting, classical unified landscape background, realistic portrait painting, single-point perspective scenery, smooth blending between elements, neat clean layout, pastel palette, glossy finish, 3d render
+text, letters, words, lettering, typography, alphabet, glyphs, calligraphy, signature, watermark, harmonious single oil painting, classical unified landscape background, realistic portrait painting, single-point perspective scenery, smooth blending between elements, neat clean layout, pastel palette, glossy finish, 3d render
 ```
 
 - 改善点：用大理石半身像剪片、撕裂漫画格、黑白网点广告碎片等具体异质材料替换抽象后现代概念词，补上锯齿纸边、胶带胶痕、马克笔涂鸦与套印错位，实测拼贴层次明显提升。
 - 已知小瑕疵：剪贴碎片里的报纸图案仍可能出现不可读印刷纹样，商用前建议检查细节；结果来自 n=1 单样本。
 - 画幅提示：实测在 size 1024*1024 下完成；改比例请直接修改 API 的 size 参数，同时核对碎片排布描述是否与新画幅匹配。
+
+**复跑补充（2027-01-01 第二轮随机种子实测）**：该模板直接点名漫画格与报纸广告，在千问上容易带出对话框伪英文大标题。因此上述增补版已在正句补入「空白对白框 / 空白实色标题栏（zero letters）」、负向补入 `text, letters, words, lettering` 等词。两轮随机复跑显示：主要对白框与标题栏留空显著改善；报纸正文仍可能残留极细的仿印刷纹理微字（属纸张材质纹理，一般不影响拼贴观感）。
