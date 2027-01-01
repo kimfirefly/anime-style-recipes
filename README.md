@@ -4,15 +4,22 @@ Text-only anime / illustration style recipes and an offline prompt mixer, writte
 
 This repository contains two parts:
 
-1. **`skills/`** — **13 text-only art-style skills** in Agent Skills / Claude Code compatible format (`SKILL.md` + `references/*.md` and `references/*.json`). No reference-board images or sample images are included.
-2. **`style_mixer.py` + `data/styles.json`** — a zero-dependency, offline Python CLI ("style mixer") that lists styles, exports structured style recipes, and composes final prompts by joining a pure style prompt with your own character description. Every style entry carries a boolean `verified` marker.
+1. **`skills/`** — **31 text-only art-style skills** in Agent Skills / Claude Code compatible format (`SKILL.md` + `references/*.md` and `references/*.json`). Each skill ships detailed prompt libraries, style specifications, QA checklists, and/or translation and pitfall notes under `references/`. No reference-board images or sample images are included.
+2. **`style_mixer.py` + `data/styles.json`** — a zero-dependency, offline Python CLI ("style mixer") that lists styles, exports structured style recipes, and composes final prompts by joining a pure style prompt with your own character description. The built-in recipe library holds **all 38 recipes** (IDs `E01`–`E38`, `count: 38`). Every style entry carries a boolean `verified` marker.
 
-The style recipes and the skill texts were cleaned from internal working notes: embedded character-appearance paragraphs were removed from the style `prompt` field, local filesystem paths and external reference-board references were replaced with generic wording, and internal file names were removed. It is pure text, has no image copyright baggage from bundled samples, and works offline.
+### How the 31 skills relate to the 38 recipes
+
+They are two complementary collections, **not a one-to-one mapping**:
+
+- The **31 skills** are self-contained agent skill packs. Beyond short prompt templates, they include longer reference files (prompt libraries, parameter tables, QA checklists, style bibles, pitfalls, and model-translation notes) intended to be read and applied by an agent or a human illustrator.
+- The **38 recipes** in `data/styles.json` are the complete built-in prompt library of `style_mixer.py` (`E01` through `E38`, the full set of 38). Each recipe is a compact pure-style text prompt ready to be combined with `--character` on the command line. Their themes overlap with several of the 31 skills, but their wording, granularity, and provenance differ — there are 38 recipe entries and 31 skill packs, and neither set is a subset file of the other.
+
+Both parts were cleaned from internal working notes: embedded character-appearance paragraphs were removed from recipe `prompt` fields, local filesystem paths and external reference-board references were replaced with generic wording, and internal tool names and filenames were removed or generalized. Everything is pure text, works offline, and calls no external image-generation API.
 
 ## Contents
 
 - [Repository layout](#repository-layout)
-- [The 13 style skills](#the-13-style-skills)
+- [The 31 style skills](#the-31-style-skills)
 - [Style mixer CLI](#style-mixer-cli)
 - [Meaning of `verified`](#meaning-of-verified)
 - [Using the skills with an agent](#using-the-skills-with-an-agent)
@@ -28,33 +35,70 @@ LICENSE
 .gitignore
 README.md                  # English overview (this file)
 README.zh.md               # Chinese documentation
-INDEX.csv                  # Skill index with text file count and byte size
+INDEX.csv                  # Skill index (31 rows) with text file count and byte size
 style_mixer.py             # Offline CLI (standard library only)
-data/styles.json           # 38 pure-style recipes, no bundled character block
+data/styles.json           # All 38 offline style recipes (E01–E38)
 ci/test.yml                # GitHub Actions workflow template (see "Enabling CI")
 tests/test_recipes.py      # stdlib unittest suite
-skills/<skill-name>/       # 13 skill directories (SKILL.md + references/)
+skills/<skill-name>/       # 31 skill directories (SKILL.md + references/)
 ```
 
-`INDEX.csv` has columns `skill,topic,category,file_count,total_bytes,description`. `file_count` and `total_bytes` are computed from the actual packaged text files on disk. The source collection contains 13 skills, and all 13 are included here.
+`INDEX.csv` has columns `skill,topic,category,file_count,total_bytes,description`, sorted alphabetically by `skill`. `file_count` and `total_bytes` are computed from the actual packaged text files on disk. Only `SKILL.md` and `references/` text files (`.md`, `.json`) are packaged for each skill — scripts, image samples, local reference boards, and internal planning spreadsheets are excluded.
 
-## The 13 style skills
+## The 31 style skills
 
-| Skill directory | Topic | Sub-types |
-|---|---|---|
-| `ai-guohua-style` | Chinese classical / guohua painting | Literati landscape, gongbi flower-bird, ink figure, blue-green landscape, anime×guohua, title cards |
-| `ai-picture-book-illustration` | Children's picture books | Four-part style formula + cross-page character consistency |
-| `cel-gits-citypop-illustration` | Cel animation / Ghost-in-the-Shell-inspired sci-fi / City Pop | Cel craft, sci-fi light and backgrounds, City Pop palette |
-| `christmas-illustration` | Christmas motifs | Cel key visual, hand-drawn greeting cards, retro limited-palette print |
-| `flora-illustration` | Flowers and botanical illustration | Single-flower close-up, bouquet still life, scene flowers |
-| `genshin-illustration` | Genshin-inspired anime splash / environment art | Character splash art, environments, anime MV panels |
-| `halloween-illustration` | Halloween | Flat illustration, cel characters, folk patterns |
-| `marionette-puppet-illustration` | Marionette / puppet theatre | String-puppet characters, theatre backgrounds, shadow-puppet silhouettes |
-| `shoujo-manga-illustration` | Shoujo manga | Color pages, black-and-white screentone pages, anime MV adaptation |
-| `soviet-constructivist-illustration` | Constructivism / Soviet poster / space-age poster | Constructivism, socialist realism, poster typography |
-| `taisho-romance-illustration` | Taisho romance / Takehisa Yumeji style | Yumeji-style bijin-ga, geometric children's art, Taisho decorative layouts |
-| `van-gogh-impressionist-illustration` | Van Gogh / Impressionism | Impasto realism, broken-color brushwork, anime translation |
-| `y2k-internet-illustration` | Y2K / early Web 1.0 internet | Material planes, Web 1.0 interfaces, early-internet anime scenes |
+Grouped by theme (all 31 directory names are exact and listed once):
+
+### 1. Eastern & traditional painting (3)
+
+| Skill directory | Topic |
+|---|---|
+| `ai-guohua-style` | Chinese classical / guohua painting (literati landscape, gongbi, ink wash, blue-green landscape) |
+| `ukiyo-e-japanese-painting-illustration` | Ukiyo-e woodblock and Japanese painting traditions (Hokusai, Hiroshige, Rinpa, etc.) |
+| `taisho-romance-illustration` | Taisho romance / Takehisa Yumeji-inspired bijin-ga and decorative layouts |
+
+### 2. Western movements, decorative art & modern art (11)
+
+| Skill directory | Topic |
+|---|---|
+| `van-gogh-impressionist-illustration` | Van Gogh impasto / Impressionism (thick paint, broken color) |
+| `art-nouveau-illustration` | Art Nouveau (whiplash curves, botanical ornament, decorative posters) |
+| `cubist-illustration` | Cubism (geometric facets, multiple viewpoints) |
+| `expressionist-illustration` | Expressionism (distortion, angular agitated brushwork, color clashes) |
+| `fauvist-illustration` | Fauvism (high-saturation non-naturalistic color, flat color blocks) |
+| `abstract-expressionist-illustration` | Abstract Expressionism (action painting, drips, color fields) |
+| `surrealist-illustration` | Surrealism (dream logic, impossible juxtaposition, automatism) |
+| `dada-illustration` | Dada (readymades, photomontage, anti-art layout) |
+| `pop-art-illustration` | Pop Art (screenprint, Ben-Day dots, commercial palette, repetition) |
+| `postmodern-illustration` | Postmodern / contemporary (appropriation, collage narrative, mixed media) |
+| `conceptual-art-illustration` | Conceptual art (ready-made logic, text and idea over visual polish) |
+
+### 3. Anime, retro print & Soviet graphic visuals (8)
+
+| Skill directory | Topic |
+|---|---|
+| `cel-gits-citypop-illustration` | Cel animation / Ghost-in-the-Shell-inspired sci-fi / City Pop |
+| `genshin-illustration` | Genshin-inspired anime splash art and environment style |
+| `shoujo-manga-illustration` | Shoujo manga (color pages, screentone black-and-white pages) |
+| `y2k-internet-illustration` | Y2K / early Web 1.0 internet aesthetics |
+| `millennium-eva-illustration` | Millennium-era TV anime and EVA/GAINAX-style cel grammar |
+| `rubber-hose-animation-illustration` | 1920s–1930s rubber-hose cartoon style (pie eyes, glove hands, tube limbs) |
+| `soviet-constructivist-illustration` | Soviet constructivism / propaganda and space-age posters |
+| `soviet-treasure-island-illustration` | 1988 Soviet animated feature *Treasure Island* style (bold outlines, engraving hatching, grotesque charm) |
+
+### 4. Picture books, chibi, pixel, craft & folklore/horror themes (9)
+
+| Skill directory | Topic |
+|---|---|
+| `ai-picture-book-illustration` | Children's picture books (style consistency across pages) |
+| `chibi-cute-character-illustration` | Chibi / super-deformed cute characters (7 sub-types from standees to line-art bases) |
+| `flora-illustration` | Flowers and botanical illustration |
+| `christmas-illustration` | Christmas motifs and holiday cards |
+| `halloween-illustration` | Halloween motifs and folk patterns |
+| `marionette-puppet-illustration` | Marionette / puppet theatre and shadow-puppet silhouettes |
+| `pixel-minecraft-8bit-illustration` | Voxel block and 8-bit pixel art style |
+| `absurdist-illustration` | Absurdism illustration (low-saturation everyday strangeness) |
+| `inun-mura-illustration` | "Inun-mura" folklore-horror village style (veiled shrine maidens, higanbana, torii tunnels, village-rules typography) |
 
 ## Style mixer CLI
 
@@ -65,8 +109,8 @@ The default data file is `data/styles.json` resolved relative to `style_mixer.py
 ### `list`
 
 ```bash
-python -B style_mixer.py list                  # all styles, plain text
-python -B style_mixer.py list --verified       # only verified=true styles
+python -B style_mixer.py list                  # all 38 recipes, plain text
+python -B style_mixer.py list --verified       # only verified=true recipes
 python -B style_mixer.py list --grep 水墨       # keyword filter (id/name/family/type/prompt)
 python -B style_mixer.py list --json           # JSON array of matching entries
 ```
@@ -156,14 +200,17 @@ mkdir -p .claude/skills
 cp -r skills/your-chosen-skill .claude/skills/
 ```
 
-Note: `ai-guohua-style` in particular contains generic placeholders such as `image-gen-tool` for CLI command examples — replace them with your own image generation tool or API client. Reference images, sample boards, and batch scripts are not bundled; prepare reference samples yourself.
+Notes:
+- Placeholders such as `image-gen-tool` in command examples stand for your own image generation tool or API client — this repository does not bundle one.
+- Reference images, sample boards, and helper scripts are not bundled. Where skill texts cite pixel-statistic thresholds from historical runs, the numbers and measurement definitions are kept as reference baselines, and scripts/images must be prepared or implemented by you if you want to recompute them.
 
 ## Copyright, images, and trademarks
 
-- **Zero third-party images bundled.** This repository contains only text files (`.md`, `.json`, `.csv`, `.py`, `.yml`, etc.). Reference boards, museum scans, game screenshots, anime stills, and sample images referenced in the skill notes are **not** distributed here. Prepare your own reference samples and check their licenses before use, especially for commercial projects. Public-domain museum collections are a good source for traditional painting references.
+- **Zero third-party images bundled.** This repository contains only text files (`.md`, `.json`, `.csv`, `.py`, `.yml`, plus plain-text dotfiles and `LICENSE`). Reference boards, museum scans, game screenshots, anime stills, and sample images referenced in historical notes are **not** distributed here. Prepare your own reference samples and check their licenses before use, especially for commercial projects. Public-domain museum collections are a good source for traditional painting references.
+- **Costs and external services.** The repository itself is free under MIT and runs offline, but actually generating images with external models or APIs may incur fees charged by those providers; no pricing, credits, or generation service is included.
 - **License scope.** The MIT license in `LICENSE` applies to the code and original text documentation in this repository.
-- **Style and trademark names are descriptive references only.** Names such as *Genshin Impact* (原神), *Ghost in the Shell* (攻壳机动队), *EVA* / *Neon Genesis Evangelion*, *Minecraft*, and *City Pop* are used to describe visual grammar (line weight, shading, palette, texture) for prompt writing. All related trademarks and IP rights belong to their respective owners (for example, Genshin Impact and 原神 are trademarks of miHoYo / HoYoverse). This project is **not affiliated with, endorsed by, or sponsored by** miHoYo / HoYoverse or any other game, anime, or brand owner. Do not prompt for or redistribute copyrighted characters or logos in commercial work without permission.
-- Van Gogh and Takehisa Yumeji (竹久梦二) are deceased artists whose works are in the public domain in many jurisdictions; when fetching high-resolution scans from museums or archives, check the scan site's own usage terms.
+- **Style and trademark names are descriptive references only.** Names such as *Genshin Impact* (原神), *Ghost in the Shell* (攻壳机动队), *EVA* / *Neon Genesis Evangelion*, *Minecraft*, *Popotan*, and *Treasure Island* (1988 Soviet animation) are used to describe visual grammar (line weight, shading, palette, texture) for prompt writing. All related trademarks and IP rights belong to their respective owners (for example, Genshin Impact and 原神 are trademarks of miHoYo / HoYoverse; Minecraft is a trademark of Mojang / Microsoft; EVA belongs to its respective rights holders). This project is **not affiliated with, endorsed by, or sponsored by** miHoYo / HoYoverse, GAINAX, Mojang / Microsoft, or any other game, anime, or brand owner. Do not prompt for or redistribute copyrighted characters or logos in commercial work without permission.
+- Van Gogh and Takehisa Yumeji (竹久梦二) are deceased artists whose works are in the public domain in many jurisdictions; when fetching high-resolution scans from museums or archives, check the scan site's own usage terms. *Absurdist* reference notes mention twentieth-century animation titles and artists as compositional inspirations; related rights remain with their owners.
 
 ## Running tests
 
@@ -173,7 +220,7 @@ Uses `unittest` from the standard library only (no third-party test runner neede
 python -B -m unittest discover -s tests -v
 ```
 
-Passing `-B` (or setting `PYTHONDONTWRITEBYTECODE=1`) keeps `__pycache__` and `.pyc` files out of the working tree. The tests cover skill text-only structure, `INDEX.csv` consistency with disk, `data/styles.json` cleanliness, CLI behavior via subprocesses (including `--out` into a temporary directory and `--data` overrides), absence of internal sensitive strings, and UTF-8 / LF formatting.
+Passing `-B` (or setting `PYTHONDONTWRITEBYTECODE=1`) keeps `__pycache__` and `.pyc` files out of the working tree. The tests cover skill text-only structure (31 skills, frontmatter `name` match), `INDEX.csv` consistency with disk (31 rows), `data/styles.json` cleanliness (38 entries), CLI behavior via subprocesses (including `--out` into a temporary directory and `--data` overrides), absence of internal sensitive strings, and UTF-8 / LF formatting with no images or stray `.py` files.
 
 ## Enabling CI
 

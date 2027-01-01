@@ -2,15 +2,22 @@
 
 面向中文 / 二次元插画与手书创作者的**纯文本**画风仓库，包含两部分：
 
-1. **`skills/`** —— **13 个纯文本画风 Skill**，采用 Agent Skills / Claude Code 兼容结构（`SKILL.md` + `references/*.md` 和 `references/*.json`），**不附任何参考板或样张图片**。
-2. **`style_mixer.py` + `data/styles.json`** —— 零第三方依赖、纯离线的 Python 喂词器 CLI：列出画风、导出结构化配方（spec）、把纯画风提示词与你自己的角色描述拼成最终提示词，每条画风带布尔 `verified` 实测标记。
+1. **`skills/`** —— **31 个纯文本画风 Skill**，采用 Agent Skills / Claude Code 兼容结构（`SKILL.md` + `references/*.md` 和 `references/*.json`）。每个 skill 都在 `references/` 下带有更细的提示词库、风格圣经/参数表、质检清单或转译与踩坑说明，**不附任何参考板或样张图片**。
+2. **`style_mixer.py` + `data/styles.json`** —— 零第三方依赖、纯离线的 Python 喂词器 CLI：列出画风、导出结构化配方（spec）、把纯画风提示词与你自己的角色描述拼成最终提示词。内置配方库收录**全部 38 条配方**（ID 为 `E01`–`E38`，`count: 38`），每条带布尔 `verified` 实测标记。
 
-源材料来自内部工作笔记，打包前已做清洗：画风 `prompt` 中内嵌的角色外貌段被分离剔除；外部参考板目录、本机路径与内部文件名已改成通用表述；文字全部统一为 UTF-8（无 BOM）、LF 行尾。仓库不含图片版权包袱，也不调用任何外部生图接口。
+### 31 个画风 Skill 与 38 条离线配方的关系
+
+两者是互补的两套内容，**不是一一对应关系**：
+
+- **31 个画风 Skill**：完整的 Agent Skill 包，除提示词模板外还有较长的 `references/` 文档（提示词库、参数规格、像素指标 QA 表、踩坑清单、跨画风转译表等），适合交给 Agent 或画师按流程查阅使用。
+- **38 条离线配方**：`style_mixer.py` 内置配方库 `data/styles.json` 的完整条数（`E01`–`E38` 共 38 条）。每条是一段可直接与 `--character` 拼接的紧凑纯画风提示词。它们与部分 skill 题材有重叠，但文本粒度与整理批次不同——不是 38 条对应 31 个目录的逐条拆分。
+
+两部分都在打包前做了清洗：画风 `prompt` 中内嵌的角色外貌段被剔除；外部参考板目录、本机路径、私有工具命令名与内部文件名已改成通用表述。全部文件为 UTF-8（无 BOM）、LF 行尾的纯文本，可离线运行，不调用任何外部生图接口。
 
 ## 目录
 
 - [仓库结构](#仓库结构)
-- [13 个画风 Skill 一览](#13-个画风-skill-一览)
+- [31 个画风 Skill 一览](#31-个画风-skill-一览)
 - [喂词器 CLI 用法](#喂词器-cli-用法)
 - [`verified` 标记含义](#verified-标记含义)
 - [在 Agent 中使用 Skill](#在-agent-中使用-skill)
@@ -26,33 +33,70 @@ LICENSE
 .gitignore
 README.md                  # 英文主档
 README.zh.md               # 中文说明（本文件）
-INDEX.csv                  # Skill 索引（打包后文本文件数与总字节数）
+INDEX.csv                  # 31 个 Skill 索引（打包后文本文件数与总字节数）
 style_mixer.py             # 离线 CLI（仅用标准库）
-data/styles.json           # 38 条纯画风配方（不含内嵌角色外貌）
+data/styles.json           # 全部 38 条离线画风配方（E01–E38）
 ci/test.yml                # GitHub Actions workflow 模板（见“启用 CI”）
 tests/test_recipes.py      # 标准库 unittest 测试
-skills/<skill-name>/       # 13 个 skill 目录（SKILL.md + references/）
+skills/<skill-name>/       # 31 个 skill 目录（SKILL.md + references/）
 ```
 
-源 Skill 全量包实际包含 13 个 skill（其原索引表也是 13 条记录），本仓库全部收录，共 13 个。`INDEX.csv` 列为 `skill,topic,category,file_count,total_bytes,description`，其中 `file_count` 与 `total_bytes` 按打包后磁盘上的实际文本文件计算。
+每个新收录的 skill 只打包 `SKILL.md` 和 `references/` 下的 `.md` / `.json` 文本；源目录里的脚本、`samples/`、`work/`、`output/`、`refs/` 和参考板图片一律不打包。`INDEX.csv` 列为 `skill,topic,category,file_count,total_bytes,description`，按 `skill` 名字典序排列，文件数与字节数按打包后的实际磁盘文件计算。
 
-## 13 个画风 Skill 一览
+## 31 个画风 Skill 一览
 
-| Skill 目录 | 题材 | 分型 |
-|---|---|---|
-| `ai-guohua-style` | 中国古典画 / 国画 | 文人山水、工笔花鸟、水墨人物、青绿山水、二次元×国画、手书标题 |
-| `ai-picture-book-illustration` | 儿童绘本 | 四段式风格配方 + 跨页角色一致性 |
-| `cel-gits-citypop-illustration` | 赛璐璐 / 攻壳 / City Pop | 赛璐璐工艺、科幻光色与场景、City Pop 色温与表面 |
-| `christmas-illustration` | 圣诞元素 | 赛璐璐主视觉、手书贺卡、复古限色印刷 |
-| `flora-illustration` | 植物花朵 | 单朵特写、花束静物、场景花 |
-| `genshin-illustration` | 原神 / 提瓦特风格 | 角色立绘、场景环境、二次元手书 |
-| `halloween-illustration` | 万圣节 | 手书平涂、赛璐璐角色、民俗纹样 |
-| `marionette-puppet-illustration` | 木偶戏 / 提线傀儡 | 提线角色、剧场背景、皮影剪影 |
-| `shoujo-manga-illustration` | 少女漫画 | 彩页、黑白网点页、手书转译 |
-| `soviet-constructivist-illustration` | 苏联构成主义 | 构成主义、社会主义现实主义、宣传海报·太空时代 |
-| `taisho-romance-illustration` | 大正浪漫 / 竹久夢二 | 夢二式美人画、童画几何、大正装饰版式 |
-| `van-gogh-impressionist-illustration` | 梵高 / 印象派 | 厚涂写实、断色写实、二次元转译 |
-| `y2k-internet-illustration` | Y2K / 早期互联网 | 材质平面、Web 1.0 界面、二次元×早期互联网 |
+按主题分组如下（31 个目录名各出现一次）：
+
+### 1. 东方与传统书画（3 个）
+
+| Skill 目录 | 主题 |
+|---|---|
+| `ai-guohua-style` | 中国古典画 / 国画（文人山水、工笔花鸟、水墨人物、青绿山水、二次元×国画） |
+| `ukiyo-e-japanese-painting-illustration` | 江户浮世绘与日本画传统（主版墨线、一色一版平涂、琳派/狩野派等） |
+| `taisho-romance-illustration` | 大正浪漫 / 竹久梦二风美人画与装饰版式 |
+
+### 2. 西洋画派、装饰与现代艺术（11 个）
+
+| Skill 目录 | 主题 |
+|---|---|
+| `van-gogh-impressionist-illustration` | 梵高厚涂 / 印象派（厚涂笔触、断色笔法、二次元转译） |
+| `art-nouveau-illustration` | 新艺术派（鞭状曲线、蔓藤纹样、平面装饰海报） |
+| `cubist-illustration` | 立体主义（几何切面、多视点重组） |
+| `expressionist-illustration` | 表现主义（形体扭曲、焦躁笔触、冷暖冲撞） |
+| `fauvist-illustration` | 野兽派（高饱和非自然色、大平涂色块） |
+| `abstract-expressionist-illustration` | 抽象表现主义（滴洒行动绘画、色域色场） |
+| `surrealist-illustration` | 超现实主义（梦境并置、异常透视、潜意识意象） |
+| `dada-illustration` | 达达主义（现成品、拼贴蒙太奇、反艺术版式） |
+| `pop-art-illustration` | 波普艺术（丝网印刷、网点、商业色与重复符号） |
+| `postmodern-illustration` | 当代后现代（挪用、年代错置、混合媒介拼贴） |
+| `conceptual-art-illustration` | 观念艺术（概念与文字优先、现成品逻辑） |
+
+### 3. 日系动画、年代平面与苏联视觉（8 个）
+
+| Skill 目录 | 主题 |
+|---|---|
+| `cel-gits-citypop-illustration` | 赛璐璐 / 科幻攻壳系 / City Pop 复古平面 |
+| `genshin-illustration` | 原神风格手游立绘与场景插画语法 |
+| `shoujo-manga-illustration` | 少女漫画（彩页、黑白网点页、手书转译） |
+| `y2k-internet-illustration` | Y2K / Web 1.0 早期互联网平面视觉 |
+| `millennium-eva-illustration` | 千禧年日漫（千年紀系）与 EVA / GAINAX 系赛璐璐语法 |
+| `rubber-hose-animation-illustration` | 1920s–1930s 橡皮管动画（无关节肢体、饼眼、白手套） |
+| `soviet-constructivist-illustration` | 苏联构成主义与太空时代宣传海报 |
+| `soviet-treasure-island-illustration` | 1988 苏联动画电影《金银岛》（重返金银岛）粗黑线排线与猎奇造型 |
+
+### 4. 绘本、Q 版、像素与民俗怪谈题材（9 个）
+
+| Skill 目录 | 主题 |
+|---|---|
+| `ai-picture-book-illustration` | 儿童绘本（四段式配方与跨页一致性） |
+| `chibi-cute-character-illustration` | Q 版可爱小人 / chibi（立绘、大头脸、淡彩、场景、表情、吉祥物、线稿七型） |
+| `flora-illustration` | 植物花卉与图谱插画 |
+| `christmas-illustration` | 圣诞元素与贺卡插画 |
+| `halloween-illustration` | 万圣节与民俗纹样 |
+| `marionette-puppet-illustration` | 木偶戏、提线傀儡与皮影剪影 |
+| `pixel-minecraft-8bit-illustration` | 方块体素与 8-bit 像素画风 |
+| `absurdist-illustration` | 荒诞主义插画（低饱和日常错位感） |
+| `inun-mura-illustration` | 「因循村」民俗恐怖怪谈（覆面巫女、彼岸花、鸟居隧道、村规版式） |
 
 ## 喂词器 CLI 用法
 
@@ -61,7 +105,7 @@ skills/<skill-name>/       # 13 个 skill 目录（SKILL.md + references/）
 ### `list`：列出画风
 
 ```bash
-python -B style_mixer.py list                  # 全部画风，文本行输出
+python -B style_mixer.py list                  # 全部 38 条配方，文本行输出
 python -B style_mixer.py list --verified       # 只看 verified=true
 python -B style_mixer.py list --grep 水墨       # 关键字过滤（匹配 id/名称/族/类型/画风 prompt）
 python -B style_mixer.py list --json           # 输出 JSON 数组
@@ -152,14 +196,17 @@ mkdir -p .claude/skills
 cp -r skills/your-chosen-skill .claude/skills/
 ```
 
-说明：部分文档里的 `image-gen-tool` 是占位命令示例，请换成你自己的图像生成工具或 API 客户端；参考图、参考板与批量出图脚本均未随包附带，请自行准备参考样本。
+说明：
+- 文档命令示例里的 `image-gen-tool` 是占位命令名，请换成你自己的图像生成工具或 API 客户端（本仓库不附带生图程序）。
+- 参考图、样张图片与辅助脚本均未随包附带。部分 Skill 文本引用了历史实测的像素指标阈值，本包保留了指标定义与基线数字；如需复算，请自行准备图片并实现同口径的统计脚本。
 
 ## 版权、图片与商标声明
 
-- **不附带任何第三方图片。** 仓库内全部是文本文件（`.md`、`.json`、`.csv`、`.py`、`.yml` 等）。文档中提到的参考板、博物馆扫描图、游戏截图、动画截图、样张图片均**不在**本仓库分发。参考素材请自行准备并核对授权，商用前尤其要逐张确认；传统国画类参考可优先用公版博物馆图库。
+- **不附带任何第三方图片。** 仓库内全部是文本文件（`.md`、`.json`、`.csv`、`.py`、`.yml` 及纯文本 dotfiles、`LICENSE`）。文档中提到的参考板、博物馆扫描图、游戏截图、动画截图、样张图片均**不在**本仓库分发。参考素材请自行准备并核对授权，商用前尤其要逐张确认；传统绘画类参考可优先用公版博物馆图库。
+- **费用与外部服务说明。** 本仓库代码与文本以 MIT 许可证免费提供，CLI 离线可用；但实际调用外部生图模型或 API 可能产生服务方收取的费用，本仓库不含任何额度、价格或生图服务。
 - **许可证范围。** `LICENSE` 的 MIT 许可证适用于本仓库的代码与原创文本说明。
-- **风格与商标名仅作描述性参考。** 文中出现的《原神》（Genshin Impact）、《攻壳机动队》、EVA（新世纪福音战士）、Minecraft（我的世界）、City Pop 等名称仅用于描述视觉语法（线重、阴影、配色、肌理）以辅助写提示词，相关商标与知识产权归各自权利人所有（例如原神 / Genshin Impact 相关商标权归米哈游 / HoYoverse）。本项目**与米哈游 / HoYoverse 及其他游戏、动画或品牌权利方均无隶属、赞助或背书关系**。商用作品中请勿在未获授权时生成或分发受版权保护的角色形象与标志。
-- 梵高与竹久梦二（Takehisa Yumeji）均为去世已久的艺术家，其作品在许多法域已进入公有领域；从博物馆或档案馆下载高清扫描件时，仍需留意图站自身的使用条款。
+- **风格与商标名仅作描述性参考。** 文中出现的《原神》（Genshin Impact）、《攻壳机动队》、EVA（新世纪福音战士）、Minecraft（我的世界）、POPOTAN（千年紀）以及 1988 苏联动画《金银岛》等名称仅用于描述视觉语法（线重、阴影、配色、肌理）以辅助写提示词，相关商标与知识产权归各自权利人所有（例如原神 / Genshin Impact 相关商标权归米哈游 / HoYoverse，Minecraft 归 Mojang / Microsoft，EVA 归其各权利方）。本项目**与米哈游 / HoYoverse、GAINAX、Mojang / Microsoft 及其他游戏、动画或品牌权利方均无隶属、赞助或背书关系**。商用作品中请勿在未获授权时生成或分发受版权保护的角色形象与标志。
+- 梵高与竹久梦二（Takehisa Yumeji）均为去世已久的艺术家，其作品在许多法域已进入公有领域；从博物馆或档案馆下载高清扫描件时，仍需留意图站自身的使用条款。部分荒诞/复古参考资料提到二十世纪动画作品或导演姓名，仅作构图与表演参考，相关作品权利仍归原权利人。
 
 ## 测试方法
 
@@ -169,7 +216,7 @@ cp -r skills/your-chosen-skill .claude/skills/
 python -B -m unittest discover -s tests -v
 ```
 
-加 `-B`（或设 `PYTHONDONTWRITEBYTECODE=1`）可避免在工作树留下 `__pycache__` 和 `.pyc`。测试覆盖：Skill 纯文本结构与数量、`INDEX.csv` 与磁盘文件数/字节数一致、`data/styles.json` 字段与纯净度、子进程跑 CLI（含 `--out` 写临时目录并自动清理、`--data` 自定义路径、与 cwd 无关）、内部敏感串扫描，以及全仓 UTF-8 无 BOM、LF 无 CR 检查。
+加 `-B`（或设 `PYTHONDONTWRITEBYTECODE=1`）可避免在工作树留下 `__pycache__` 和 `.pyc`。测试覆盖：31 个 Skill 纯文本结构与 frontmatter `name` 匹配、`INDEX.csv` 31 行与磁盘文件数/字节数一致、`data/styles.json` 38 条配方纯净度、子进程跑 CLI（含 `--out` 写临时目录并自动清理、`--data` 自定义路径、与 cwd 无关）、扩大禁用词表扫描，以及全仓无图片、无多余 `.py`、UTF-8 无 BOM 纯 LF 检查。
 
 ## 启用 CI
 

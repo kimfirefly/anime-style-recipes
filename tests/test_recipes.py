@@ -17,17 +17,35 @@ DATA_FILE = ROOT / "data" / "styles.json"
 INDEX_FILE = ROOT / "INDEX.csv"
 
 EXPECTED_SKILLS = [
+    "abstract-expressionist-illustration",
+    "absurdist-illustration",
     "ai-guohua-style",
     "ai-picture-book-illustration",
+    "art-nouveau-illustration",
     "cel-gits-citypop-illustration",
+    "chibi-cute-character-illustration",
     "christmas-illustration",
+    "conceptual-art-illustration",
+    "cubist-illustration",
+    "dada-illustration",
+    "expressionist-illustration",
+    "fauvist-illustration",
     "flora-illustration",
     "genshin-illustration",
     "halloween-illustration",
+    "inun-mura-illustration",
     "marionette-puppet-illustration",
+    "millennium-eva-illustration",
+    "pixel-minecraft-8bit-illustration",
+    "pop-art-illustration",
+    "postmodern-illustration",
+    "rubber-hose-animation-illustration",
     "shoujo-manga-illustration",
     "soviet-constructivist-illustration",
+    "soviet-treasure-island-illustration",
+    "surrealist-illustration",
     "taisho-romance-illustration",
+    "ukiyo-e-japanese-painting-illustration",
     "van-gogh-impressionist-illustration",
     "y2k-internet-illustration",
 ]
@@ -36,26 +54,41 @@ FORBIDDEN_TOKENS = ["".join(parts) for parts in [
     ("kimi", " work"),
     ("jq", "183"),
     ("fox", "mail"),
-    ("canon", "_ema"),
-    ("26", "族完整"),
     ("Moko", "King"),
+    ("mc", "ode"),
+    ("conn", "ector__"),
+    ("ai手", "书研究"),
+    ("ai生", "图研究"),
+    ("can", "on_ema"),
+    ("can", "on"),
+    ("26", "族完整"),
     ("深海", "群聊"),
     ("雪", "团"),
     ("望", "舒"),
     ("珊", "瑚"),
     ("鱼", "鱼"),
     ("泡", "泡"),
+    ("艾", "玛"),
+    ("樱", "羽"),
+    ("听", "澜"),
+    ("墨", "鱼"),
+    ("文", "鳐"),
+    ("主", "上"),
+    ("/work", "space"),
+    (".mini", "max"),
 ]]
 
-CHAR_NAME_TOKENS = ["\u827e\u739b", "\u6a31\u7fbd", "canon" + "_ema"]
+CHAR_NAME_TOKENS = ["艾" + "玛", "樱" + "羽", "can" + "on_ema"]
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg", ".ico", ".tif", ".tiff"}
 
 
 class SkillPackTests(unittest.TestCase):
     def test_skills_count_and_skill_md(self):
+        self.assertEqual(len(EXPECTED_SKILLS), 31)
+        self.assertEqual(len(set(EXPECTED_SKILLS)), 31)
         skill_root = ROOT / "skills"
         dirs = sorted(p.name for p in skill_root.iterdir() if p.is_dir())
-        self.assertEqual(len(dirs), 13)
+        self.assertEqual(len(dirs), 31)
         self.assertEqual(dirs, sorted(EXPECTED_SKILLS))
         for name in EXPECTED_SKILLS:
             sdir = skill_root / name
@@ -64,7 +97,8 @@ class SkillPackTests(unittest.TestCase):
             text = skill_md.read_text(encoding="utf-8")
             self.assertGreater(len(text.strip()), 500, name)
             self.assertTrue(text.startswith("---\n"), name)
-            self.assertIn(f"\nname: {name}\n", "\n" + text.split("\n---\n", 1)[0] + "\n", name)
+            frontmatter = text.split("---\n", 2)[1]
+            self.assertIn(f"name: {name}", frontmatter.splitlines(), name)
             files = [p for p in sdir.rglob("*") if p.is_file()]
             self.assertGreater(len(files), 1, name)
             for fp in files:
@@ -81,7 +115,8 @@ class SkillPackTests(unittest.TestCase):
                 ["skill", "topic", "category", "file_count", "total_bytes", "description"],
             )
             rows = list(reader)
-        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows), 31)
+        self.assertEqual([r["skill"] for r in rows], sorted(EXPECTED_SKILLS))
         self.assertEqual({r["skill"] for r in rows}, set(EXPECTED_SKILLS))
         for row in rows:
             sdir = ROOT / "skills" / row["skill"]
@@ -108,7 +143,7 @@ class StylesDataTests(unittest.TestCase):
             self.assertNotIn("source", s)
             for token in CHAR_NAME_TOKENS:
                 self.assertNotIn(token, s["prompt"], s["id"])
-            for internal_name in ["\u827e\u739b", "\u6a31\u7fbd", "望" + "舒", "雪" + "团"]:
+            for internal_name in ["艾" + "玛", "樱" + "羽", "望" + "舒", "雪" + "团"]:
                 self.assertNotIn(internal_name, s["name"], s["id"])
                 self.assertNotIn(internal_name, s["family"], s["id"])
                 self.assertNotIn(internal_name, s["note"], s["id"])
@@ -212,14 +247,19 @@ class RepositoryHygieneTests(unittest.TestCase):
             text = fp.read_bytes().decode("utf-8")
             low = text.lower()
             for token in FORBIDDEN_TOKENS:
-                self.assertNotIn(token.lower(), low, f"{token!r} found in {fp.relative_to(ROOT)}")
+                self.assertNotIn(token.lower(), low, f"forbidden token found in {fp.relative_to(ROOT)}")
 
-    def test_no_images_pycache_or_bad_line_endings(self):
+    def test_no_images_pycache_extra_py_or_bad_line_endings(self):
+        py_files = sorted(
+            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.py") if p.is_file()
+        )
+        self.assertEqual(py_files, ["style_mixer.py", "tests/test_recipes.py"])
         for fp in ROOT.rglob("*"):
             if not fp.is_file():
                 continue
-            self.assertNotEqual(fp.name, ".pyc")
+            self.assertNotEqual(fp.suffix.lower(), ".pyc")
             self.assertNotIn("__pycache__", fp.parts)
+            self.assertNotIn(fp.suffix.lower(), IMAGE_EXTS)
             raw = fp.read_bytes()
             self.assertNotIn(b"\r", raw, f"CR found in {fp.relative_to(ROOT)}")
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {fp.relative_to(ROOT)}")
