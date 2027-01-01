@@ -1,0 +1,52 @@
+{
+  "_说明": [
+    "把 {{ }} 里的占位符替换掉，再交给你自己的图像生成工具或批量脚本运行。",
+    "aspect_ratio 可选：1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 21:9",
+    "resolution 可选：1K（试片） / 2K（成片） / 4K",
+    "五笔墨质感词与末尾排除句是骨架，不要删。"
+  ],
+  "requests": [
+    {
+      "prompt": "Traditional Chinese literati ink landscape painting, Yuan-Ming dynasty style, sparse restrained composition in the spirit of Ni Zan. {{SUBJECT}}, vast empty paper as mist and water filling most of the frame, generous negative space, subtle hemp-fiber texture strokes on the rocks, dry brush flying-white strokes, ink gradient from deep black to pale gray, wet ink wash bleeding into raw xuan rice paper with visible fibers, desaturated near-monochrome palette, calligraphic brush energy, solitary contemplative mood, vertical hanging scroll composition. No saturated color, no modern objects, no text, no calligraphy, no signature, no seal stamp, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "A_wenren_shanhui.jpg"
+    },
+    {
+      "prompt": "Traditional Chinese gongbi meticulous bird-and-flower painting on silk, Song dynasty imperial academy style in the spirit of Emperor Huizong. {{SUBJECT}}, fine double-outlined brushwork, layered mineral pigments in azurite blue and malachite green, subtle gold accent, silk weave texture visible, restrained composition, empty silk space on the left. No modern objects, no photo, no plastic, no text, no calligraphy, no signature, no seal stamp, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "B_gongbi_huoniao.jpg"
+    },
+    {
+      "prompt": "Traditional Chinese ink wash figure painting, expressive freehand brushwork, {{SUBJECT}}, face not visible, flowing robe drawn with a few confident dry brush strokes, vast empty space around the figure, ink gradient from deep black to pale gray, wet wash bleeding into raw xuan rice paper with visible fibers, desaturated near-monochrome palette, contemplative misty mood, vertical hanging scroll composition. No saturated color, no modern objects, no text, no calligraphy, no signature, no seal stamp, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "C_shuimo_renwu.jpg"
+    },
+    {
+      "prompt": "Traditional Chinese blue-green landscape painting, Song dynasty style in the spirit of the Thousand Li of Rivers and Mountains. {{SUBJECT}}, layered mountain ranges in mineral azurite blue and malachite green, slightly more blue than green, gold leaf outlining the mountain contours, intricate ink texture strokes with varying brush weight, white cloud mist leaving large negative space between peaks, classical elegant composition, horizontal scroll layout. No modern objects, no photo, no plastic, no smooth vector lines, no text, no calligraphy, no signature, no seal stamp, no border, no frame.",
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "output_file": "D_qinglv_shanhui.jpg"
+    },
+    {
+      "prompt": "Anime style illustration blended with traditional Chinese ink wash painting. {{SUBJECT}}, cel shaded with soft flat colour blocks, clean thin anime linework on the face, classical Chinese facial features, willow eyebrows, restrained expression, brushy ink wash rendering for the background, visible xuan rice paper grain over the whole image, sparse composition with the figure small and low in the lower third, vast empty space, generous negative space, large empty area as part of the painting, asymmetrical composition, muted desaturated palette of ink grey, pale indigo and a muted ochre accent, no dark band at the bottom edge, the bottom fades into blank paper, no heavy ink mass at the top edge. No saturated colour, no modern objects, no text, no signature, no seal stamp, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "E_anime_guohua.jpg"
+    },
+    {
+      "prompt": "Chinese brush calligraphy on warm xuan rice paper. Exactly {{N}} large characters reading top to bottom in ONE vertical column: {{TEXT}}. The characters must be genuine, correct, legible traditional Chinese characters in a bold semi-cursive style. Confident centre-tip brush strokes with strong pressure variation, ink drying from deep black to dry grey, dry brush flying-white texture, a few natural ink splatters, generous blank paper on the left side, vertical composition on cream paper, plain blank paper below the last character with no seal stamp. No latin letters, no pinyin, no random fake glyphs, no extra characters, no watermark, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "F_shoushu_title.jpg"
+    },
+    {
+      "prompt": "Anime style hand-lettered title card. A single vertical column of bold Chinese brush calligraphy characters in the upper right, drawn with confident centre-tip strokes and ink splash texture, overlapping a soft ink-wash painted landscape in pale indigo and warm grey, visible xuan rice paper grain, clean anime illustration in the background but hand-painted brush lettering in front, cel shaded background with flat colour blocks, muted desaturated palette, generous blank paper on the left for the title column. The Chinese characters must be genuine legible Chinese characters, correctly formed. No latin letters, no pinyin, no nonsense glyphs, no watermark, no border, no frame.",
+      "aspect_ratio": "3:4",
+      "resolution": "2K",
+      "output_file": "G_anime_handletter.jpg"
+    }
+  ]
+}
