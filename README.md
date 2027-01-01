@@ -230,3 +230,21 @@ To enable CI after pushing:
 
 1. Move `ci/test.yml` to `.github/workflows/test.yml` (for example via the GitHub web UI, or with a git credential/token that has `workflow` scope).
 2. Commit and push that move. GitHub Actions will then run `python -B -m unittest discover -s tests` on Python 3.10 and 3.12 for pushes and pull requests.
+
+---
+
+## Qwen model adaptation add-ons and pixel post-processing tool
+
+All original, mature prompt templates are preserved verbatim. To make the library easier to use across different models, optional **Qwen `qwen-image-3.0` tested adaptation add-ons** have been appended at the end of the relevant `prompt-library.md` files (8 skills), alongside model-difference notes and suggestions appended to `pitfalls.md`. None of these change the original templates, so models and workflows you are already happy with are unaffected.
+
+Highlights from `qwen-image-3.0` runs (all at `size=1024*1024`, `prompt_extend=false`, `watermark=false`, **single-sample comparison n=1**, human visual review against the skill QA points):
+
+- Surrealism and postmodernism recipes improved from **2.0 (D) to 4.5 (A)** by replacing abstract concept words with concrete impossible objects or specific collage fragments.
+- Constructivism improved from **3.0 (C) to 4.5 (A)** by replacing a `headline` instruction with a blank solid vermilion rectangle reserved for later typography, removing pseudo-Cyrillic lettering and five-pointed stars.
+- Ukiyo-e improved from **3.0 (C) to 4.0 (B)** by switching the subject to a straight bird's-eye view of parallel rooftops and flat-bottomed boats, which eliminated title cartouches, seals, and vanishing-point perspective more reliably than `no text` alone.
+- Rubber-hose cartoon improved from **3.0 (C) to 4.0 (B)** by spelling out solid black pie-cut eyes with a sharp white wedge cutout; chibi also improved (2.5 C to 3.5 B), though it landed around 2.1 heads tall rather than 2.4.
+
+Practical tips:
+- **Aspect ratio:** API `size` settings take priority over ratio wording inside prompts. When changing canvas proportions, update `size` (and align composition phrasing) rather than editing ratio text alone.
+- **Rate limits:** for batch generation, keep concurrency low (recommended **concurrency <= 2**) with backoff and retry logic to avoid throttling.
+- **Pixel post-processing tool:** `tools/pixel_postprocess.py` is bundled at the repository root (requires `Pillow`, install via `pip install Pillow`). It converts a generated image to an exact color count and strict integer-grid pixels using nearest-neighbor resize, palette quantization without dithering, and nearest-neighbor upscale. Example: `python tools/pixel_postprocess.py input.png -o pixel_out.png --grid 64 --colors 16 --scale 16`. It lives outside `skills/`, so it is **not** counted in the per-skill `INDEX.csv` statistics.

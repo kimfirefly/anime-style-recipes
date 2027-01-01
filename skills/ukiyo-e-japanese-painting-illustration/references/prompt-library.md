@@ -93,3 +93,28 @@ high viewpoint, strong diagonal architecture, minimal detail
 | 琳派 | `gold leaf ground, flat decorative motifs, stylised bird and flower shapes` |
 | 狩野派 | `folding screen composition, serpentine movement across panels, gold ground` |
 | 雪舟 | `single confident brush stroke, dry brush flying white, spare composition` |
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · 纯高视点俯视平行屋顶（实测：原基线 3.0 C 级 → 增补后 4.0 B 级）
+
+正向提示词（千问增补）：
+
+```text
+ukiyo style flat decorative color illustration inspired by Japanese Edo woodblock color palettes, flat graphic print aesthetic, warm ochre and muted grey-brown dominant palette with limited indigo blue accents. Subject viewed straight from above at a high bird's-eye angle: a cluster of flat solid-color house rooftops arranged parallel to the picture edges and three simple flat-bottomed boats on completely flat uniform blue-grey water, no perspective vanishing point, parallel horizontal lines. Solid opaque uniform color inside every outline, zero ink-wash mottling, fine continuous uniform black contour lines of equal width around each shape. No text, no kanji, no signature, no stamp, no border frame.
+```
+
+负向提示词（千问增补）：
+
+```text
+cartouche, title box, text, kanji, characters, writing, calligraphy, signature, stamp, hanko, red seal, vermilion seal, seal imprint, vanishing point, one-point perspective, converging street, watercolor wash, ink blending, mottled sky gradient, soft brush shading
+```
+
+- 改善点：主体换成纯高视点垂直俯视、与画面边平行的屋顶群加平底船，负向禁画框题签印章与一点透视消失点，实测题签印章与一点透视全部消失（比单加 no text 更稳）。
+- 已知小瑕疵：俯视构图下人物不再作为主体出现，若需带人物特写请沿用上方原模板；结果为 n=1 单样本。
+- 画幅提示：实测在 size 1024*1024 正方形下完成；若要横卷或竖幅构图，请改 API 的 size 参数并核对平行水平线描述。

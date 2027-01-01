@@ -166,3 +166,28 @@ no dark background, no night scene, no harsh rim light, still warm and gentle
 2. **暗背景必须显式禁止** —— 不写 `no dark background`，模型会把整张画面压黑（暗部 94.8%）。
 3. **像素指标只对"有色块"的分型有效** —— 线稿档（暗部 1.6%~15.7% vs 参考 44.6%）用指标判会误杀，
    线稿只按人眼判。
+
+---
+
+## 附录 · 千问 qwen-image-3.0 实测优化增补版（可选 · 上方原模板保持不变）
+
+> 以下为千问 qwen-image-3.0 实测增补模板（参数：size 1024*1024、prompt_extend=false、watermark=false）。
+> 测试口径：单样本对照（n=1），人工看图按 SKILL/QA 要点复核。已满意的模型和场景请继续用上方原模板。
+
+### 千问增补 · Q 版服装身长与眼皮锚点（实测：原基线 2.5 C 级 → 增补后 3.5 B 级）
+
+正向提示词（千问增补）：
+
+```text
+a cute chibi-style character illustration, 2.4 head-tall proportions, head height occupies about 40 percent of total figure height while the body from chin to feet is clearly 1.4 head-heights long, wearing an oversized loose muted sage-green hoodie sweater with a front pocket, dark grey shorts, white crew socks and small brown shoes, visible torso and short legs clearly separated below the big head, a short dark brown bob haircut with a clear hairline, large eyes with upper eyelids lowered covering the top edge of the dark irises, eyes occupying about 40 percent of face height, small white catchlight in each dark iris, a tiny mouth drawn as one short line, small simple hands, flat cel-shaded illustration with clean closed dark-brown outlines, muted low-saturation palette, clear value separation, plain solid white background, full body standing front view
+```
+
+负向提示词（千问增补）：
+
+```text
+nude, naked, clothesless, bare skin body without clothes, skin-colored bodysuit, tiny body, head covering entire torso, long legs, wide staring white eyes, blank eye ovals, lips, nose detail, glossy 3d render, sparkle stickers, floating hearts, text, watermark
+```
+
+- 改善点：补齐卫衣短裤鞋袜、下巴到脚身长锚点、低饱和色板与上眼皮压住虹膜上缘的描述，并补负向禁裸体和空白眼，实测服装完整度与眼睛神态改善。
+- 已知小瑕疵（如实说明）：千问实测人物仍落到约 2.1 头身，未达到目标 2.4，原因是 oversized 长卫衣遮住了腿；n=1 单样本结果。
+- 未单测建议：把 oversized 长卫衣改写成合身短上衣以露出更多腿部比例（该进一步改法未单独复跑验证）；画幅如需竖版请改 API 的 size 参数而非只写比例文字。

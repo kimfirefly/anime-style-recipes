@@ -226,3 +226,21 @@ GitHub Actions workflow 放在 `ci/test.yml`，**而不是 `.github/workflows/te
 
 1. 把 `ci/test.yml` 移动到 `.github/workflows/test.yml`（可用 GitHub 网页端操作，或用带 `workflow` scope 的凭证提交）。
 2. 提交并推送这次移动。之后 push 和 pull request 都会在 Python 3.10 与 3.12 上自动运行 `python -B -m unittest discover -s tests`。
+
+---
+
+## 千问模型适配增补与像素后处理工具
+
+所有成熟原模板提示词全部一字未改、原样保留。为兼顾不同模型的使用需求，我们在对应 8 个 skill 的 `prompt-library.md` 末尾追加了可选的**「千问 `qwen-image-3.0` 实测优化增补版」**模块，并在其他若干 skill 的 `pitfalls.md` 末尾追加了模型差异提醒（均标注为分析建议）。这些增补不会改动或覆盖任何原模板，已经满意原效果的模型与流程请继续使用上方原模板。
+
+千问 `qwen-image-3.0` 实测对比亮点（统一参数 `size=1024*1024`、`prompt_extend=false`、`watermark=false`；以下均为 **n=1 单样本对照**，人工按 skill QA 要点看图复核）：
+
+- 超现实主义与后现代由 **2.0（D）提升至 4.5（A）**：把抽象概念词换成具象不可能物件或具体的异质剪贴碎片。
+- 苏联构成主义由 **3.0（C）提升至 4.5（A）**：把 headline 诉求改成留白的纯红矩形块供后期排版，伪西里尔字与五角星全部消失。
+- 浮世绘由 **3.0（C）提升至 4.0（B）**：换成纯高视点俯视的平行屋顶加平底船主体后，题签印章与一点透视一并消失，比单加 `no text` 更有效。
+- 橡皮管动画由 **3.0（C）提升至 4.0（B）**：显式写出带锐利白色楔形切口的纯黑饼眼后造型明显修复（同批 Q 版 A 由 2.5 C 到 3.5 B，但头身比实测约 2.1，未达 2.4，已在增补块中说明）。
+
+使用提醒：
+- **画幅比例：** API 的 `size` 参数优先于提示词里的画幅文字。需要改比例时请调整 `size` 参数（并同步调整构图位置描述），不要只改提示词里的比例字样。
+- **生图并发限流：** 批量调用时请控制并发（建议**并发不超过 2**）并配合指数退避重试，避免触发限流导致整批失败。
+- **像素后处理工具：** 仓库根目录附带 `tools/pixel_postprocess.py`（需安装 Pillow：`pip install Pillow`），原理为最近邻缩小到目标网格 → 无抖动量化限定色数 → 最近邻整数倍放大，可得到精确色数、严格方格与零抗锯齿边。用法示例：`python tools/pixel_postprocess.py input.png -o pixel_out.png --grid 64 --colors 16 --scale 16`。该工具位于根目录 `tools/`，不在 `skills/` 下，因此**不计入** `INDEX.csv` 的各 skill 文件统计。
